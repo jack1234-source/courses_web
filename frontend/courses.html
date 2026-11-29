@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Catalog — CodeCraft Academy</title>
+    <meta name="description" content="Browse programming courses by language, difficulty, rating, and price." />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="section" style="padding-top:36px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <div>
+            <h1 style="font-size:2rem;">Programming Course Catalog</h1>
+            <p class="section-subtitle">Search by topic, instructor, difficulty level, rating, or pricing.</p>
+          </div>
+          <span id="catalog-count" class="meta-line tabular-nums">Loading...</span>
+        </div>
+
+        <form id="catalog-filter-form" class="filter-bar">
+          <div class="field-group">
+            <label class="field-label" for="filter-search">Search Courses</label>
+            <input id="filter-search" class="input" type="search" placeholder="Title, category, or instructor..." />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-category">Category</label>
+            <select id="filter-category" class="select">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-difficulty">Difficulty</label>
+            <select id="filter-difficulty" class="select">
+              <option value="">All Levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-price">Price</label>
+            <select id="filter-price" class="select">
+              <option value="">All Prices</option>
+              <option value="free">Free Only</option>
+              <option value="paid">Paid Courses</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-rating">Min Rating</label>
+            <select id="filter-rating" class="select">
+              <option value="">Any Rating</option>
+              <option value="4">4.0+ Stars</option>
+              <option value="3">3.0+ Stars</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-sort">Sort By</label>
+            <select id="filter-sort" class="select">
+              <option value="newest">Newest</option>
+              <option value="popular">Most Popular</option>
+              <option value="rating">Highest Rated</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+
+        <div id="catalog-grid" class="course-grid"></div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initCoursesPage } from '/js/courses.js';
+      initCoursesPage();
+    </script>
+  </body>
+</html>

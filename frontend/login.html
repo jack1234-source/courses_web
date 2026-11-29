@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Sign in to CodeCraft</h1>
+          <p>Access your enrolled courses or manage your instructor curriculum.</p>
+        </div>
+
+        <div id="auth-alert" hidden></div>
+
+        <form id="login-form" class="auth-form">
+          <div class="field-group">
+            <label class="field-label" for="email">Email Address</label>
+            <input id="email" class="input" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="password">Password</label>
+            <input id="password" class="input" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Sign In</button>
+        </form>
+
+        <div class="demo-box">
+          <strong>Sample Accounts for Testing</strong>
+          <div class="demo-actions">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-demo-email="alex.rivera@codecraft.academy"
+              data-demo-password="Learner123!"
+            >
+              Fill Learner Account
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-demo-email="elena.vance@codecraft.academy"
+              data-demo-password="Instructor123!"
+            >
+              Fill Instructor Account
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-footer-links">
+          <a href="/forgot-password.html">Forgot password?</a>
+          <span>New here? <a href="/register.html">Create account</a></span>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initLoginPage, initSession, renderFooter, renderNavigation } from '/js/auth.js';
+      await initSession();
+      renderNavigation('login');
+      renderFooter();
+      initLoginPage();
+    </script>
+  </body>
+</html>

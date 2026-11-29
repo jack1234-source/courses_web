@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Course — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar" aria-label="Instructor Navigation">
+        <div>
+          <div class="sidebar-section-label">Instructor Studio</div>
+          <nav class="sidebar-nav">
+            <a href="/instructor-dashboard.html" class="sidebar-link">Overview</a>
+            <a href="/create-course.html" class="sidebar-link">Create Course</a>
+            <a href="/instructor-students.html" class="sidebar-link">Enrolled Students</a>
+            <a href="/instructor-revenue.html" class="sidebar-link">Revenue &amp; Sales</a>
+            <a href="/profile.html" class="sidebar-link">Profile Settings</a>
+          </nav>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-topbar">
+          <div>
+            <h1>Edit Course Details</h1>
+            <p>Update pricing, descriptions, difficulty, objectives, or thumbnail artwork.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <a id="go-curriculum-link" href="/instructor-dashboard.html" class="btn btn-secondary">Manage Curriculum</a>
+            <a href="/instructor-dashboard.html" class="btn btn-ghost">Back</a>
+          </div>
+        </div>
+
+        <section class="surface-panel">
+          <div id="course-form-alert" hidden></div>
+          <form id="edit-course-form" style="display:grid;gap:16px;">
+            <div class="field-group">
+              <label class="field-label" for="course-title">Course Title</label>
+              <input id="course-title" class="input" required minlength="4" maxlength="200" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="course-short-desc">Short Description</label>
+              <input id="course-short-desc" class="input" required minlength="10" maxlength="400" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="course-detail-desc">Detailed Course Overview</label>
+              <textarea id="course-detail-desc" class="textarea" required minlength="20"></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-category">Category</label>
+                <input id="course-category" class="input" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-difficulty">Difficulty Level</label>
+                <select id="course-difficulty" class="select">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-price">Price (INR)</label>
+                <input id="course-price" class="input" type="number" min="0" step="1" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-duration">Estimated Duration (Minutes)</label>
+                <input id="course-duration" class="input" type="number" min="1" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-thumb-url">Thumbnail Image URL</label>
+                <input id="course-thumb-url" class="input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-thumb-file">Upload New Thumbnail</label>
+                <input id="course-thumb-file" class="input" type="file" accept="image/jpeg,image/png,image/webp" style="padding:7px;" />
+                <span id="thumb-upload-status" style="font-size:0.8rem;color:var(--ink-muted);"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-objectives">Learning Objectives (One per line)</label>
+                <textarea id="course-objectives" class="textarea"></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-prerequisites">Prerequisites (One per line)</label>
+                <textarea id="course-prerequisites" class="textarea"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary btn-lg">Save Course Changes</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initEditCoursePage } from '/js/instructor.js';
+      initEditCoursePage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Details — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="section" style="padding-top:36px;">
+      <div class="container">
+        <div id="course-detail-root">
+          <div class="surface-panel">
+            <div class="skeleton" style="height:28px;width:50%;margin-bottom:12px;"></div>
+            <div class="skeleton" style="height:18px;width:80%;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initCourseDetailsPage } from '/js/courses.js';
+      initCourseDetailsPage();
+    </script>
+  </body>
+</html>

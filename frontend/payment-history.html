@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment History — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar" aria-label="Learner Navigation">
+        <div>
+          <div class="sidebar-section-label">Learner Space</div>
+          <nav class="sidebar-nav">
+            <a href="/learner-dashboard.html" class="sidebar-link">Dashboard</a>
+            <a href="/my-courses.html" class="sidebar-link">My Courses</a>
+            <a href="/payment-history.html" class="sidebar-link active">Payment History</a>
+            <a href="/profile.html" class="sidebar-link">Profile Settings</a>
+          </nav>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div id="payment-history-root">
+          <div class="skeleton" style="height:36px;width:45%;margin-bottom:20px;"></div>
+        </div>
+      </main>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initPaymentHistoryPage } from '/js/learner.js';
+      initPaymentHistoryPage();
+    </script>
+  </body>
+</html>

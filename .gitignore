@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+backend/.env
+backend/*.db
+backend/uploads/videos/*
+backend/uploads/resources/*
+!backend/uploads/.gitkeep
+.playwright-cli/
+.DS_Store

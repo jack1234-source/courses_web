@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revenue &amp; Sales — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar" aria-label="Instructor Navigation">
+        <div>
+          <div class="sidebar-section-label">Instructor Studio</div>
+          <nav class="sidebar-nav">
+            <a href="/instructor-dashboard.html" class="sidebar-link">Overview</a>
+            <a href="/create-course.html" class="sidebar-link">Create Course</a>
+            <a href="/instructor-students.html" class="sidebar-link">Enrolled Students</a>
+            <a href="/instructor-revenue.html" class="sidebar-link active">Revenue &amp; Sales</a>
+            <a href="/profile.html" class="sidebar-link">Profile Settings</a>
+          </nav>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div id="instructor-revenue-root">
+          <div class="skeleton" style="height:40px;width:45%;"></div>
+        </div>
+      </main>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initInstructorRevenuePage } from '/js/instructor.js';
+      initInstructorRevenuePage();
+    </script>
+  </body>
+</html>

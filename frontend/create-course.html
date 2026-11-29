@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Course — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar" aria-label="Instructor Navigation">
+        <div>
+          <div class="sidebar-section-label">Instructor Studio</div>
+          <nav class="sidebar-nav">
+            <a href="/instructor-dashboard.html" class="sidebar-link">Overview</a>
+            <a href="/create-course.html" class="sidebar-link active">Create Course</a>
+            <a href="/instructor-students.html" class="sidebar-link">Enrolled Students</a>
+            <a href="/instructor-revenue.html" class="sidebar-link">Revenue &amp; Sales</a>
+            <a href="/profile.html" class="sidebar-link">Profile Settings</a>
+          </nav>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-topbar">
+          <div>
+            <h1>Create Programming Course</h1>
+            <p>Courses start as drafts so you can structure modules and lessons before publishing.</p>
+          </div>
+          <a href="/instructor-dashboard.html" class="btn btn-secondary">Cancel</a>
+        </div>
+
+        <section class="surface-panel">
+          <div id="course-form-alert" hidden></div>
+          <form id="create-course-form" style="display:grid;gap:16px;">
+            <div class="field-group">
+              <label class="field-label" for="course-title">Course Title</label>
+              <input id="course-title" class="input" required minlength="4" maxlength="200" placeholder="e.g. Async Python & Distributed Task Queues" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="course-short-desc">Short Description</label>
+              <input id="course-short-desc" class="input" required minlength="10" maxlength="400" placeholder="Concise summary shown on catalog cards" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="course-detail-desc">Detailed Course Overview</label>
+              <textarea id="course-detail-desc" class="textarea" required minlength="20" placeholder="Describe architecture, projects, and outcomes"></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-category">Programming Language / Category</label>
+                <input id="course-category" class="input" required placeholder="Python, JavaScript, Databases, Algorithms, Systems" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-difficulty">Difficulty Level</label>
+                <select id="course-difficulty" class="select">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-price">Price (INR, 0 for Free)</label>
+                <input id="course-price" class="input" type="number" min="0" step="1" value="999" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-duration">Estimated Duration (Minutes)</label>
+                <input id="course-duration" class="input" type="number" min="1" value="90" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-thumb-url">Thumbnail Image URL (Optional)</label>
+                <input id="course-thumb-url" class="input" placeholder="/src/assets/images/... or upload a file" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-thumb-file">Or Upload Thumbnail (JPG/PNG/WebP)</label>
+                <input id="course-thumb-file" class="input" type="file" accept="image/jpeg,image/png,image/webp" style="padding:7px;" />
+                <span id="thumb-upload-status" style="font-size:0.8rem;color:var(--ink-muted);"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="course-objectives">Learning Objectives (One per line)</label>
+                <textarea id="course-objectives" class="textarea" placeholder="Build modular APIs&#10;Write transactional queries"></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="course-prerequisites">Prerequisites (One per line)</label>
+                <textarea id="course-prerequisites" class="textarea" placeholder="Basic Python syntax"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:8px;">
+              <button type="submit" class="btn btn-primary btn-lg">Save Draft &amp; Build Curriculum</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initCreateCoursePage } from '/js/instructor.js';
+      initCreateCoursePage();
+    </script>
+  </body>
+</html>

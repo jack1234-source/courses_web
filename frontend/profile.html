@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Settings — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar" aria-label="Account Navigation">
+        <div>
+          <div class="sidebar-section-label">Account</div>
+          <nav id="profile-sidebar-links" class="sidebar-nav"></nav>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dash-topbar">
+          <div>
+            <h1>Profile &amp; Security</h1>
+            <p>Update your public profile details or rotate your account password.</p>
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="align-items:start;">
+          <section class="surface-panel">
+            <h2 style="font-size:1.2rem;margin-bottom:16px;">Profile Information</h2>
+            <div id="profile-alert" hidden></div>
+            <form id="profile-form" style="display:grid;gap:14px;">
+              <div class="field-group">
+                <label class="field-label" for="profile-full-name">Full Name</label>
+                <input id="profile-full-name" class="input" required minlength="2" />
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="profile-email">Email</label>
+                  <input id="profile-email" class="input" disabled />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="profile-role">Role</label>
+                  <input id="profile-role" class="input" disabled />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="profile-headline">Headline</label>
+                <input id="profile-headline" class="input" placeholder="e.g. Backend Engineer" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="profile-expertise">Technical Expertise</label>
+                <input id="profile-expertise" class="input" placeholder="e.g. Python, SQL, FastAPI" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="profile-bio">Bio</label>
+                <textarea id="profile-bio" class="textarea" placeholder="Tell learners or peers about your background"></textarea>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="surface-panel">
+            <h2 style="font-size:1.2rem;margin-bottom:16px;">Change Password</h2>
+            <div id="password-alert" hidden></div>
+            <form id="password-form" style="display:grid;gap:14px;">
+              <div class="field-group">
+                <label class="field-label" for="current-password">Current Password</label>
+                <input id="current-password" class="input" type="password" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="new-password">New Password</label>
+                <input id="new-password" class="input" type="password" minlength="8" required placeholder="At least 8 characters with letters &amp; numbers" />
+              </div>
+              <div>
+                <button type="submit" class="btn btn-secondary">Update Password</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initProfilePage } from '/js/auth.js';
+      initProfilePage();
+    </script>
+  </body>
+</html>

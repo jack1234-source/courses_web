@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Create your account</h1>
+          <p>Verify your email via 6-digit OTP to activate your learner or instructor access.</p>
+        </div>
+
+        <div id="auth-alert" hidden></div>
+
+        <form id="register-form" class="auth-form">
+          <div class="field-group">
+            <span class="field-label">Account Role</span>
+            <div class="role-selector">
+              <button type="button" class="role-option selected" data-role-choice="learner" aria-pressed="true">
+                <strong>Learner</strong>
+                <span>Enroll &amp; track progress</span>
+              </button>
+              <button type="button" class="role-option" data-role-choice="instructor" aria-pressed="false">
+                <strong>Instructor</strong>
+                <span>Create &amp; publish courses</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="full_name">Full Name</label>
+            <input id="full_name" class="input" type="text" required minlength="2" maxlength="120" placeholder="Jane Doe" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="email">Email Address</label>
+            <input id="email" class="input" type="email" required autocomplete="email" placeholder="jane@example.com" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="password">Password</label>
+            <input id="password" class="input" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters with letters &amp; numbers" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Create Account</button>
+        </form>
+
+        <div class="auth-footer-links">
+          <span>Already registered? <a href="/login.html">Sign in</a></span>
+          <a href="/verify-email.html">Have an OTP code?</a>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initRegisterPage, initSession, renderFooter, renderNavigation } from '/js/auth.js';
+      await initSession();
+      renderNavigation('register');
+      renderFooter();
+      initRegisterPage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Email — CodeCraft Academy</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Verify your email address</h1>
+          <p>Enter the 6-digit verification code sent to your email. Codes expire in 5 minutes.</p>
+        </div>
+
+        <div id="otp-preview-box" hidden></div>
+        <div id="auth-alert" hidden></div>
+
+        <form id="verify-form" class="auth-form">
+          <div class="field-group">
+            <label class="field-label" for="email">Registered Email</label>
+            <input id="email" class="input" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="otp_code">6-Digit OTP Code</label>
+            <input id="otp_code" class="input otp-input" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" required placeholder="000000" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Verify Email</button>
+        </form>
+
+        <div class="auth-footer-links" style="align-items:center;">
+          <button type="button" id="resend-otp-btn" class="btn btn-secondary btn-sm">Resend OTP</button>
+          <a href="/login.html">Back to Sign In</a>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module">
+      import { initSession, initVerifyEmailPage, renderFooter, renderNavigation } from '/js/auth.js';
+      await initSession();
+      renderNavigation('login');
+      renderFooter();
+      initVerifyEmailPage();
+    </script>
+  </body>
+</html>
