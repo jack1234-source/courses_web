@@ -1,6 +1,6 @@
 # CodeCraft Academy — Programming Course Learning Platform
 
-A full-stack programming course platform built with **HTML5, CSS3, and Vanilla JavaScript (ES Modules)** on the frontend and **Python FastAPI + SQLAlchemy** on the backend.
+A full-stack programming course platform built with **HTML5, CSS3, and Vanilla JavaScript (ES Modules)** on the frontend and **Python FastAPI + SQLAlchemy** on the backend. The frontend is served as static files; no React, Vite, or frontend build step is required.
 
 ## Architecture Overview
 
@@ -41,7 +41,13 @@ source .venv/bin/activate
 pip install -r backend/requirements.txt
 ```
 
-### 3. Initialize MariaDB / MySQL Database & Run Migrations
+### 3. Install Node.js Dependencies
+
+```bash
+npm install
+```
+
+### 4. Initialize MariaDB / MySQL Database & Run Migrations
 
 Create the database in MariaDB/MySQL:
 
@@ -58,7 +64,7 @@ Run Alembic migrations:
 alembic upgrade head
 ```
 
-### 4. Run the Application
+### 5. Run the Application
 
 Option A — Unified Gateway on port `3000` (starts FastAPI on `:8088`, configurable via `FASTAPI_PORT`, and serves `frontend/`):
 
