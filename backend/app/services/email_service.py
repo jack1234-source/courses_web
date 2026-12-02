@@ -1,5 +1,6 @@
 import logging
 import smtplib
+import ssl
 from email.message import EmailMessage
 from typing import Optional
 
@@ -33,24 +34,34 @@ def send_otp_email(to_email: str, full_name: str, otp_code: str, purpose: str = 
     if smtp_host and settings.SMTP_USER.strip() and settings.SMTP_PASSWORD.strip():
         msg = EmailMessage()
         msg["Subject"] = subject
-        msg["From"] = settings.SMTP_FROM
+        msg["From"] = settings.SMTP_FROM.strip() or settings.SMTP_USER.strip()
         msg["To"] = to_email
         msg.set_content(body)
 
         try:
-            with smtplib.SMTP(smtp_host, settings.SMTP_PORT, timeout=10) as server:
-                if settings.SMTP_USE_TLS:
-                    server.starttls()
-                server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
-                server.send_message(msg)
+            if settings.SMTP_PORT == 465:
+                with smtplib.SMTP_SSL(
+                    smtp_host,
+                    settings.SMTP_PORT,
+                    timeout=10,
+                    context=ssl.create_default_context(),
+                ) as server:
+                    server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+                    server.send_message(msg)
+            else:
+                with smtplib.SMTP(smtp_host, settings.SMTP_PORT, timeout=10) as server:
+                    if settings.SMTP_USE_TLS:
+                        server.starttls(context=ssl.create_default_context())
+                    server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+                    server.send_message(msg)
             return None
         except Exception as exc:
             logger.exception("SMTP delivery failed for %s: %s", to_email, exc)
             if settings.ENVIRONMENT.lower() == "production":
                 raise RuntimeError("Unable to deliver verification email at this time.") from exc
 
-    # Development fallback when SMTP is not configured
-    if settings.ENVIRONMENT.lower() != "production":
-        logger.info("DEV OTP preview generated for %s (%s)", to_email, purpose)
-        return otp_code
-    return None
+    if settings.ENVIRONMENT.lower() == "production":
+        raise RuntimeError("Email delivery is not configured.")
+
+    logger.info("DEV OTP preview generated for %s (%s)", to_email, purpose)
+    return otp_code

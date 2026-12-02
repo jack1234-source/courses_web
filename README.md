@@ -20,7 +20,7 @@ A full-stack programming course platform built with **HTML5, CSS3, and Vanilla J
 
 ### 1. Configure Environment Variables
 
-Copy `.env.example` (or `backend/.env.example`) to `.env`:
+Copy `.env.example` to `.env`:
 
 ```bash
 cp .env.example .env
@@ -29,7 +29,7 @@ cp .env.example .env
 Configure the following variables in `.env`:
 - `DATABASE_URL`: e.g. `mysql+pymysql://codecraft_user:your_password@127.0.0.1:3306/codecraft_lms` (if omitted or left with placeholder, the backend uses local SQLite `backend/dev_platform.db`).
 - `JWT_SECRET_KEY` & `JWT_REFRESH_SECRET_KEY`: strong random strings for signing tokens.
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`: SMTP credentials for OTP verification and password resets (in `development` mode without SMTP, a local OTP preview banner is displayed on the verification screen).
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`: SMTP credentials for OTP verification and password resets. Port `465` uses implicit TLS; port `587` uses STARTTLS. For Gmail, use `smtp.gmail.com`, port `465`, your Gmail address, and a Google App Password (not your account password); set `SMTP_FROM` to that authorized address. Without SMTP settings, development shows an OTP preview, while production requires SMTP to be configured.
 - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`: Razorpay Test Mode keys (when unset, the built-in Razorpay Test Checkout simulator executes real backend order creation and HMAC-SHA256 verification).
 - `REDIS_URL`: optional Redis connection URI.
 
